@@ -37,7 +37,8 @@ jobs:
       - name: Run tests with synthetic fixtures
         run: |
           umask 077
-          export HOME="$(mktemp -d)"
+          HOME="$(mktemp -d)"
+          export HOME
           export XDG_STATE_HOME="$HOME/state" XDG_CONFIG_HOME="$HOME/config"
           python3 -B -m unittest -v test_export_calls
           python3 -B export_calls.py --help >/dev/null
